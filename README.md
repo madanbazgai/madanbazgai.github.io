@@ -42,7 +42,6 @@ title: "My Post"
 date: 2026-01-01T10:00:00+05:45
 description: "One-sentence summary shown on cards, in Google and in link previews (max 160 chars)"
 tags: ["react"]
-pinned: true            # optional: list it under "Pinned Articles" on the home page
 cover:
   image: "../../assets/images/blogicon/my-post.png"   # relative path, gets optimized
   alt: "Describe the image"

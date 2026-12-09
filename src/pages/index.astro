@@ -8,7 +8,7 @@ import Base from "../layouts/Base.astro";
 import { formatShortDate, getPosts, postUrl } from "../lib/posts";
 import { homeSchema } from "../lib/structured-data";
 
-const pinned = (await getPosts()).filter((post) => post.data.pinned);
+const latest = (await getPosts()).slice(0, 7);
 ---
 
 <Base jsonLd={homeSchema(Astro.site!)} list>
@@ -28,11 +28,11 @@ const pinned = (await getPosts()).filter((post) => post.data.pinned);
         </a>
       </div>
     </div>
-    <div class="pinned-article">
-      <p>Pinned Articles</p>
+    <div class="latest-articles">
+      <p>Latest Articles</p>
       <ul>
         {
-          pinned.map((post) => (
+          latest.map((post) => (
             <li>
               <a href={postUrl(post)}>{post.data.title}</a> &ndash;{" "}
               <time datetime={post.data.date.toISOString()}>{formatShortDate(post.data.date)}</time>
@@ -140,7 +140,7 @@ const pinned = (await getPosts()).filter((post) => post.data.pinned);
     padding-top: 6px;
   }
 
-  .pinned-article {
+  .latest-articles {
     width: 400px;
     margin-top: 30px;
     text-align: left;

@@ -10,8 +10,6 @@ const schema = ({ image }: SchemaContext) =>
     description: z.string().max(160),
     tags: z.array(z.string()).default([]),
     cover: z.object({ image: image().or(z.url()), alt: z.string() }).optional(),
-    // Listed under "Pinned Articles" on the home page.
-    pinned: z.boolean().default(false),
   });
 
 export const collections = {

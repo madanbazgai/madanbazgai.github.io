@@ -13,8 +13,6 @@ export const SITE = {
     "https://github.com/madanbazgai",
     "https://x.com/dr__madmax",
     "https://www.linkedin.com/in/madanbazgai/",
-    "https://www.instagram.com/madanbazgai/",
-    "https://www.facebook.com/madanbazgai3",
   ],
 };
 
