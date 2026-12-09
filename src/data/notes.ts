@@ -1,4 +1,3 @@
-// Study notes, grouped by subject. The PDFs live in public/notes/.
 export interface Unit {
   label: string;
   file: string;

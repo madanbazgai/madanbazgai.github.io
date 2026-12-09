@@ -6,9 +6,8 @@ tags: ["webmcp", "ai", "javascript"]
 cover:
   image: "../../assets/images/blogicon/webmcp.png"
   alt: "No screenshots. No guessing. You and an AI agent drive the same live UI in one browser tab"
+  showInPost: true
 ---
-
-![No screenshots. No guessing. You and an AI agent drive the same live UI in one browser tab](../../assets/images/blogicon/webmcp.png)
 
 ## 1. The Existing Problem
 
@@ -242,7 +241,7 @@ For other browsers, use the [`@w3c/webmcp-polyfill`](https://www.npmjs.com/packa
 
 WebMCP doesn't replace your MCP server or CLI. They work together.
 
-| | MCP | WebMCP |
+| Feature | MCP | WebMCP |
 | --- | --- | --- |
 | **Where it runs** | A separate server | Inside the open browser tab |
 | **Auth** | OAuth, tokens, scopes | Your existing login session |

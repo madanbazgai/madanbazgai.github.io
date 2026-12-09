@@ -10,12 +10,9 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
-  /** Preview image for social cards; defaults to the profile photo. */
   image?: ImageMetadata | string;
-  /** Keep the page out of search results (thin or utility pages). */
   noindex?: boolean;
   article?: { published: Date; tags: string[] };
-  /** schema.org structured data for this page. */
   jsonLd?: object;
   list?: boolean;
 }
@@ -25,7 +22,6 @@ const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} | ${SITE.t
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const preview = await socialImage(image);
 const previewUrl = new URL(preview, Astro.site);
-// Prerender same-site pages when a link is hovered (~200ms) or pressed; native, no JavaScript.
 const speculationRules = {
   prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.pdf" } }] }, eagerness: "moderate" }],
 };
@@ -41,7 +37,8 @@ const speculationRules = {
     <meta name="author" content={SITE.author} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="google-site-verification" content={SITE.googleSiteVerification} />
-    <meta name="theme-color" content="#000" />
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1f1f" media="(prefers-color-scheme: dark)" />
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" />
@@ -79,6 +76,5 @@ const speculationRules = {
 </html>
 
 <script>
-  // The service worker only exists in production builds (written by astro.config.mjs).
   if (import.meta.env.PROD) navigator.serviceWorker?.register("/sw.js");
 </script>

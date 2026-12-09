@@ -52,7 +52,6 @@ import ArrowUp from "../icons/arrow-up.svg";
     }
   }
 
-  /* Fades in after scrolling 700–800px, driven by CSS alone. */
   .top-link {
     visibility: hidden;
     opacity: 0;
@@ -65,7 +64,6 @@ import ArrowUp from "../icons/arrow-up.svg";
     padding: 12px;
     background: var(--tertiary);
     border-radius: 64px;
-    /* Without scroll-driven animation support this runs instantly, leaving the button visible. */
     animation: reveal linear both;
 
     :global(svg) {
@@ -83,7 +81,6 @@ import ArrowUp from "../icons/arrow-up.svg";
     }
   }
 
-  /* Kept in its own rule so the minifier can't fold it into the animation shorthand. */
   @supports (animation-timeline: scroll()) {
     .top-link {
       animation-timeline: scroll(root);

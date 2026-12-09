@@ -7,9 +7,8 @@ pinned: true
 cover:
   image: "https://images.ctfassets.net/oae75tj4gg8d/1skfknXgpOlfjzqEAeQDRG/662f837cc678d66eaa9214050fdfaa4b/expo-diagram1_compare_2x.png"
   alt: "Expo build options diagram"
+  showInPost: true
 ---
-
-![Expo](https://images.ctfassets.net/oae75tj4gg8d/1skfknXgpOlfjzqEAeQDRG/662f837cc678d66eaa9214050fdfaa4b/expo-diagram1_compare_2x.png)
 
 ## Summary
 

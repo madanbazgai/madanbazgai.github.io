@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-// Indent each entry by its depth relative to the shallowest heading.
 const top = Math.min(...headings.map((h) => h.depth));
 ---
 
@@ -69,7 +68,6 @@ const top = Math.min(...headings.map((h) => h.depth));
     box-shadow: 0 1px 0;
   }
 
-  /* Smoothly expand/collapse where supported */
   @media (prefers-reduced-motion: no-preference) {
     details::details-content {
       block-size: 0;

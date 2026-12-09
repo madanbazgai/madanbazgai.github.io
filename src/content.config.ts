@@ -6,10 +6,15 @@ const schema = ({ image }: SchemaContext) =>
   z.object({
     title: z.string(),
     date: z.coerce.date(),
-    // Used for search results and link previews, so keep it a real sentence under 160 characters.
     description: z.string().max(160),
     tags: z.array(z.string()).default([]),
-    cover: z.object({ image: image().or(z.url()), alt: z.string() }).optional(),
+    cover: z
+      .object({
+        image: image().or(z.url()),
+        alt: z.string(),
+        showInPost: z.boolean().default(false),
+      })
+      .optional(),
   });
 
 export const collections = {

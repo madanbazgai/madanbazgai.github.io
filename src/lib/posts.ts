@@ -2,7 +2,6 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Post = CollectionEntry<"blog">;
 
-// Newest first; posts published at the same moment fall back to title order.
 const compare = (a: Post, b: Post) =>
   b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title);
 

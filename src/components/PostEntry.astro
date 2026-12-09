@@ -1,14 +1,17 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { formatDate, postUrl, stats, type Post } from "../lib/posts";
 
 interface Props {
   post: Post;
   tagEntry?: boolean;
+  priority?: boolean;
 }
 
-const { post, tagEntry = false } = Astro.props;
+const { post, tagEntry = false, priority = false } = Astro.props;
 const { title, date, description, cover } = post.data;
+const widths = [200, 400];
+const sizes = "(min-width: 750px) 192px, 28vw";
 ---
 
 <article class:list={["post-entry", { "tag-entry": tagEntry }]}>
@@ -16,9 +19,18 @@ const { title, date, description, cover } = post.data;
     cover && (
       <figure class="entry-cover">
         {typeof cover.image === "string" ? (
-          <img loading="lazy" src={cover.image} alt={cover.alt} width="400" height="210" />
+          <Picture
+            src={cover.image}
+            alt={cover.alt}
+            inferSize
+            {widths}
+            {sizes}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            {priority}
+          />
         ) : (
-          <Image src={cover.image} alt={cover.alt} width={400} />
+          <Picture src={cover.image} alt={cover.alt} {widths} {sizes} formats={["avif"]} fallbackFormat="webp" {priority} />
         )}
       </figure>
     )
@@ -83,7 +95,6 @@ const { title, date, description, cover } = post.data;
   }
 
   h2 {
-    /* 15px on narrow cards up to 24px on wide ones */
     font-size: clamp(15px, 7cqi - 24px, 1.5rem);
     font-weight: 100;
     line-height: 1.3;
@@ -111,14 +122,12 @@ const { title, date, description, cover } = post.data;
     font-size: 10px;
   }
 
-  /* The title link covers the whole card, so the card is clickable but announced by its title. */
   h2 a::after {
     content: "";
     position: absolute;
     inset: 0;
   }
 
-  /* Narrow cards (phones) */
   @container (max-width: 560px) {
     .entry-cover {
       margin-inline-end: 10px;

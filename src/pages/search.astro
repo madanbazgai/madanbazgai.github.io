@@ -17,7 +17,6 @@ import Base from "../layouts/Base.astro";
   const results = document.getElementById("searchResults")!;
   const items: Item[] = await (await fetch("/index.json")).json();
 
-  // Every word of the query must appear in the post; title matches come first.
   const find = (words: string[]) => {
     const has = (s: string) => words.every((w) => s.toLowerCase().includes(w));
     return items.filter((i) => has(`${i.title} ${i.text}`)).sort((a, b) => +has(b.title) - +has(a.title));
@@ -38,7 +37,6 @@ import Base from "../layouts/Base.astro";
     results.replaceChildren(
       ...(words.length && !found.length ? [item(`No posts match “${query}”`)] : found.map((p) => item(`${p.title} »`, p.url))),
     );
-    // Keep the query in the URL so searches can be shared and survive reloads.
     history.replaceState(null, "", query ? `?q=${encodeURIComponent(query)}` : location.pathname);
   };
 
@@ -66,7 +64,6 @@ import Base from "../layouts/Base.astro";
     margin: 10px 0;
   }
 
-  /* Result items are created by the script, so they need :global() */
   #searchResults :global(li) {
     position: relative;
     display: flex;

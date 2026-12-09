@@ -45,20 +45,27 @@ tags: ["react"]
 cover:
   image: "../../assets/images/blogicon/my-post.png"   # relative path, gets optimized
   alt: "Describe the image"
+  showInPost: true      # optional: also show the cover at the top of the post (loaded with high priority)
 ---
 ```
 
 Images inside a post work the same way: `![Alt text](../../assets/images/postsimage/x.png)`.
+
+Keep image sources as PNG/JPG; the build makes the small files. Covers and the profile photo are served as
+AVIF with a WebP fallback (`<Picture>`), and images in posts as AVIF sized for the 720px column (a small
+Sätteri plugin in `astro.config.mjs`). Animated GIF/WebP are left as they are.
 
 ## PWA
 
 The site is an installable, offline-capable PWA with no PWA dependency:
 
 - `public/manifest.webmanifest` is the web app manifest.
-- `src/service-worker.js` is the service worker (about 40 lines). After each build, a small integration in
-  `astro.config.mjs` fills in the list of every page and asset plus a content-hash version and writes `dist/sw.js`.
-- Pages are fetched fresh when online and served from the cache offline; assets are cache-first; images and
-  note PDFs are cached the first time they're viewed. Each deploy gets a new version, and old caches are deleted.
+- `src/service-worker.js` is the service worker (about 50 lines). After each build, a small integration in
+  `astro.config.mjs` fills in a small shell to precache (home, blog list, fonts, icons) plus a content-hash
+  version of the whole site, and writes `dist/sw.js`.
+- Pages are network-first and cached as they're visited, so they work offline afterwards (an unvisited page
+  falls back to the home page offline); assets are cache-first; images and note PDFs are cached the first time
+  they're viewed. Each deploy gets a new version, and old caches are deleted.
 
 Test it with `pnpm build && pnpm preview` (no service worker in `pnpm dev`).
 
@@ -72,3 +79,9 @@ Old Hugo URLs are redirected in `public/_redirects`.
 ## Deploy
 
 Netlify builds with `pnpm build` and publishes `dist/` (see `netlify.toml`).
+
+## Credits
+
+The styles in `src/styles/global.css` are based on [PaperMod](https://github.com/adityatelange/hugo-PaperMod) v6,
+MIT License ([license](https://github.com/adityatelange/hugo-PaperMod/blob/master/LICENSE)).
+Copyright (c) 2020 nanxiaobei and adityatelange; (c) 2021-2022 adityatelange.

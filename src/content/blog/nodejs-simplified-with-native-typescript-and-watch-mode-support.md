@@ -6,9 +6,8 @@ tags: ["nodejs", "typescript"]
 cover:
   image: "../../assets/images/blogicon/nodejs.png"
   alt: "Node.js with TypeScript"
+  showInPost: true
 ---
-
-![Node.js with TypeScript](../../assets/images/blogicon/nodejs.png)
 
 Starting from node `22.6.0`,
 you can directly start writing on the `.ts` file without installing any dependencies:

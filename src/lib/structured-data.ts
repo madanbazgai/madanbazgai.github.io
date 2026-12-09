@@ -1,4 +1,3 @@
-// schema.org structured data, so search engines understand who wrote what.
 import { BLOG, SITE } from "../config";
 import { postUrl, type Post } from "./posts";
 

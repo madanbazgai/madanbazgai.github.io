@@ -8,7 +8,6 @@ export const SITE = {
   twitter: "@dr__madmax",
   github: "https://github.com/madanbazgai",
   googleSiteVerification: "jDp5imGZh3KQWDa2O3vpUK4o-mDO6hSuCXTa8ALjXYM",
-  // Profiles that belong to the author, used for structured data.
   sameAs: [
     "https://github.com/madanbazgai",
     "https://x.com/dr__madmax",

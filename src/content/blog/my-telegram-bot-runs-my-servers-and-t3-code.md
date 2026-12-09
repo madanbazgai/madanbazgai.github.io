@@ -6,9 +6,8 @@ tags: ["telegram", "ai", "homelab"]
 cover:
   image: "../../assets/images/blogicon/telegram-bot.png"
   alt: "One chat. Every machine. Telegram, my home server and T3 Code agents connected"
+  showInPost: true
 ---
-
-![One chat. Every machine. Telegram, my home server and T3 Code agents connected](../../assets/images/blogicon/telegram-bot.png)
 
 I control my home server and all my coding agents from Telegram.
 

@@ -7,9 +7,8 @@ pinned: true
 cover:
   image: "../../assets/images/blogicon/kyvsaxios.png"
   alt: "Ky.js vs Axios comparison"
+  showInPost: true
 ---
-
-![Ky vs Axios](../../assets/images/blogicon/kyvsaxios.png)
 
 [Jump to code 🔻](#installation)
 

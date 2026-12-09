@@ -9,5 +9,5 @@ const posts = await getPosts();
 
 <Base title={BLOG.title} description={BLOG.description} list>
   <h1 class="sr-only">{BLOG.title}</h1>
-  {posts.map((post) => <PostEntry post={post} />)}
+  {posts.map((post, i) => <PostEntry post={post} priority={i === 0} />)}
 </Base>

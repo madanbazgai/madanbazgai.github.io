@@ -7,9 +7,9 @@ pinned: true
 cover:
   image: "../../assets/images/blogicon/tailwindcss.png"
   alt: "Tailwind CSS V4 got simpler,lighter and faster."
+  showInPost: true
 ---
 
-![Tailwind CSS](../../assets/images/blogicon/tailwindcss.png)
 Tailwind CSS is one of my favorite and go-to tools. It's almost a standard way of writing CSS these days. Even LLMs and AI tools are giving Tailwind CSS code these days.
 
 Here are some of the highlights of V4:

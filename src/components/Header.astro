@@ -5,7 +5,6 @@ import SearchIcon from "../icons/search.svg";
 import Sun from "../icons/sun.svg";
 
 const path = Astro.url.pathname;
-// A section stays highlighted on its posts too, e.g. "Blog" on /blog/some-post/.
 const isActive = (url: string) => url.startsWith("/") && path.startsWith(url);
 ---
 
@@ -135,7 +134,6 @@ const isActive = (url: string) => url.startsWith("/") && path.startsWith(url);
         margin-inline-start: 12px;
       }
 
-      /* 24px tap targets without changing the layout */
       a {
         padding-block: 4px;
         margin-block: -4px;

@@ -5,7 +5,6 @@ import { getPosts, postUrl } from "../../lib/posts";
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
 
-// RSS feed of blog posts.
 export async function GET({ site }: APIContext) {
   const items = (await getPosts()).map((post) => {
     const link = new URL(postUrl(post), site).href;

@@ -52,7 +52,7 @@ export default function App() {
 
 ---
 
-### What is Zustand?
+## What is Zustand?
 
 Official docs says:
 
@@ -68,7 +68,7 @@ Official docs says:
 
 ---
 
-### The problems with the Context API
+## The problems with the Context API
 
 React’s Context API helps avoid prop drilling, but it comes with a big drawback:
 
@@ -84,7 +84,7 @@ Zustand fixes this:
 
 ---
 
-### What is flux pattern?
+## What is flux pattern?
 
 - Flux was introduced by Facebook.
 - It is a architectural design pattern for managing state.
@@ -95,7 +95,7 @@ Zustand fixes this:
 
 ---
 
-### Other features
+## Other features
 
 1. Dev tools
 2. Persistance
@@ -106,7 +106,7 @@ Zustand fixes this:
 
 ---
 
-### Persistence Example
+## Persistence Example
 
 Zustand makes it easy to persist state to localStorage (or sessionStorage):
 
@@ -141,7 +141,7 @@ export const useThemeStore = create<ThemeStore>()(
 
 ---
 
-### Async State (Not Recommended)
+## Async State (Not Recommended)
 
 While Zustand can handle asynchronous state, it's not the common pattern. For data fetching, **TanStack Query** is highly recommended.
 

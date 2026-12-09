@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import profile from "../assets/madmax.jpg";
 import SocialIcons from "../components/SocialIcons.astro";
 import GithubIcon from "../icons/github.svg";
@@ -14,7 +14,15 @@ const latest = (await getPosts()).slice(0, 7);
 <Base jsonLd={homeSchema(Astro.site!)} list>
   <div class="profile">
     <div class="profile_inner">
-      <Image src={profile} alt="Madan Bazgai" width={360} loading="eager" fetchpriority="high" />
+      <Picture
+        src={profile}
+        alt="Madan Bazgai"
+        widths={[180, 360]}
+        sizes="180px"
+        formats={["avif"]}
+        fallbackFormat="webp"
+        priority
+      />
       <h1>{SITE.title}</h1>
       <span>{SITE.subtitle}</span>
       <SocialIcons />
@@ -94,21 +102,34 @@ const latest = (await getPosts()).slice(0, 7);
   }
 
   .button {
+    position: relative;
     margin: 8px;
     padding: 6px;
-    background: var(--tertiary);
+    background: #1b7001;
     border-radius: var(--radius);
     transition: transform 0.1s;
-    animation: glowing 4000ms infinite;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 10px #3aca0e;
+      opacity: 0.3;
+      pointer-events: none;
+    }
 
     &:active {
       transform: scale(0.96);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      background-color: #1b7001;
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        animation: glowing 4s ease-in-out infinite;
+      }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
       &:active {
         transform: none;
       }
@@ -116,17 +137,8 @@ const latest = (await getPosts()).slice(0, 7);
   }
 
   @keyframes glowing {
-    0% {
-      background-color: #1b7001;
-      box-shadow: 0 0 3px hsl(106, 94%, 37%);
-    }
     50% {
-      background-color: #268010;
-      box-shadow: 0 0 10px #3aca0e;
-    }
-    100% {
-      background-color: #1a6e00;
-      box-shadow: 0 0 3px hsl(106, 94%, 37%);
+      opacity: 1;
     }
   }
 
