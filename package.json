@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "deploy": "astro build && cf deploy ./dist"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "cf": "1.0.0-rc.9",
     "typescript": "^6.0.3"
   }
 }

@@ -10,6 +10,7 @@ pnpm dev       # dev server at http://localhost:4321
 pnpm build     # static build into dist/
 pnpm preview   # serve dist/
 pnpm check     # type-check
+pnpm run deploy # build and deploy to Cloudflare
 ```
 
 ## Structure
@@ -78,7 +79,14 @@ Old Hugo URLs are redirected in `public/_redirects`.
 
 ## Deploy
 
-Netlify builds with `pnpm build` and publishes `dist/` (see `netlify.toml`).
+The site is a static-assets-only [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) named
+`madanbajgai`, configured in `cloudflare.config.ts` and deployed with the `cf` CLI (`pnpm run deploy`).
+
+- Routes `madanbajgai.com.np/*` and `www.madanbajgai.com.np/*` send requests to the Worker. Both DNS records are
+  proxied `AAAA 100::` placeholders, since the Worker is the origin.
+- A Cloudflare redirect rule sends `www` to the root domain (301).
+- `public/_headers` and `public/_redirects` are read by Workers static assets. `_redirects` only supports
+  redirects (301-308) and rewrites (200); missing pages get `404.html`.
 
 ## Credits
 
